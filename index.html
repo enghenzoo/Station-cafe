@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Classic Coffee Menu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700&display=swap");
+
+      /* Apply a default sans-serif font for English body text */
+      body {
+        font-family: "Inter", sans-serif; /* Using a modern, clean font for readability */
+        background-color: #f7f3e8; /* Light beige background */
+      }
+
+      /* Applying the classic Amiri font to titles to retain the serif aesthetic */
+      .classic-title-font {
+        font-family: "Amiri", serif;
+      }
+
+      /* Dotted line style for separating name and price */
+      .dotted-border {
+        border-bottom-style: dotted;
+      }
+
+      /* Custom style for the long horizontal rule under the section title */
+      .section-title-rule {
+        height: 2px;
+        background-color: #5b4632; /* Primary brown color */
+        margin-top: 0.5rem;
+        margin-bottom: 2rem;
+      }
+    </style>
+  </head>
+  <body
+    dir="ltr"
+    class="min-h-screen p-4 md:p-8 text-dark-text"
+    style="background-color: #f0ebe0"
+  >
+    <div
+      class="max-w-5xl mx-auto bg-paper-beige shadow-2xl rounded-xl p-6 md:p-12 border-t-8 border-primary-brown"
+    >
+      <!-- Header Block: Logo, Title, and Image Placeholder (Inspired by the original layout) -->
+      <header class="grid grid-cols-12 gap-4 mb-10 items-start">
+        <!-- Logo and Main Title (Column 1 - 8) -->
+        <div class="col-span-12 md:col-span-8 text-left pt-4">
+          <h2
+            class="text-4xl classic-title-font italic text-primary-brown/80 mb-2 mt-4"
+            style="line-height: 0.9"
+          >
+            Menu
+          </h2>
+          <h1
+            class="text-7xl md:text-8xl classic-title-font font-bold text-primary-brown leading-tight"
+          >
+            Station Café
+          </h1>
+        </div>
+
+        <!-- Image Placeholder (Column 9 - 12) -->
+        <div
+          class="col-span-12 md:col-span-4 flex justify-center md:justify-end mt-4 md:mt-0"
+        >
+          <!-- Placeholder simulating the stylish coffee image -->
+          <div
+            class="w-full max-w-[250px] h-[250px] bg-[#d6c5a2] rounded-tl-[50px] rounded-br-[50px] overflow-hidden shadow-xl border-4 border-white relative"
+          >
+            <!-- Image content placeholder -->
+            <div
+              class="absolute inset-0 bg-cover bg-center"
+              style="background-image: url('OIP.webp')"
+            >
+              <div class="absolute inset-0 bg-primary-brown opacity-10"></div>
+            </div>
+            <div
+              class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white/90 classic-title-font text-3xl font-bold"
+            ></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Helper function to create a menu item -->
+      <script>
+        /**
+         * Function to generate a menu item HTML structure.
+         */
+        function generateMenuItem(name, price) {
+          return `
+                    <div class="flex flex-row justify-between items-end dotted-border border-accent-gold pb-1 mb-4">
+                        <!-- Drink Name (Left in LTR layout) -->
+                        <span class="text-lg md:text-xl font-semibold text-primary-brown flex-grow">
+                            ${name}
+                        </span>
+                        <!-- Flexible dotted line separator -->
+                        <span class="flex-grow border-b dotted-border border-accent-gold mx-2 md:mx-4"></span>
+                        <!-- Price (Right in LTR layout) -->
+                        <span class="text-xl font-bold text-accent-gold whitespace-nowrap">
+                            ${price}
+                        </span>
+                    </div>
+                `;
+        }
+
+        /**
+         * Data structure for the menu
+         */
+        const menuData = [
+          {
+            title: "Hot Coffee",
+            icon: "",
+            items: [
+              { name: "Espresso", price: "35 LE" },
+              { name: "Americano (Small)", price: "30 LE" },
+              { name: "Americano (Medium)", price: "40 LE" },
+              { name: "Americano (Large)", price: "50 LE" },
+              { name: "Latte (Small)", price: "45 LE" },
+              { name: "Latte (Medium)", price: "55 LE" },
+              { name: "Latte (Large)", price: "65 LE" },
+              { name: "Cappuccino (Small)", price: "45 LE" },
+              { name: "Cappuccino (Medium)", price: "55 LE" },
+              { name: "Cappuccino (Large)", price: "65 LE" },
+              { name: "Mocha", price: "70 LE" },
+              { name: "Flat White", price: "60 LE" },
+            ],
+          },
+          {
+            title: "Ice Coffee",
+            icon: "",
+            items: [
+              { name: "Iced Americano", price: "45 LE" },
+              { name: "Iced Latte", price: "60 LE" },
+              { name: "Cold Brew", price: "65 LE" },
+              { name: "Cold Brew Tonic", price: "78 LE" },
+            ],
+          },
+          {
+            title: "Signature Drinks",
+            icon: "",
+            items: [
+              { name: "Matcha Latte", price: "80 LE" },
+              { name: "Turmeric Latte", price: "75 LE" },
+              { name: "Affogato", price: "95 LE" },
+            ],
+          },
+          {
+            title: "Tea",
+            icon: "",
+            items: [
+              { name: "Black Tea", price: "25 LE" },
+              { name: "Green Tea", price: "30 LE" },
+              { name: "Herbal Tea (Chamomile)", price: "35 LE" },
+              { name: "Masala Chai", price: "40 LE" },
+            ],
+          },
+          {
+            title: "Natural Juices",
+            icon: "",
+            items: [
+              { name: "Orange Juice", price: "55 LE" },
+              { name: "Apple Juice", price: "50 LE" },
+              { name: "Mixed Fruit Juice", price: "75 LE" },
+              { name: "Lemonade", price: "40 LE" },
+              { name: "Mint Lemonade", price: "45 LE" },
+              { name: "Strawberry", price: "50 LE" },
+            ],
+          },
+          {
+            title: "Smoothies",
+            icon: "",
+            items: [
+              { name: "Strawberry Smoothie", price: "70 LE" },
+              { name: "Mango Smoothie", price: "75 LE" },
+              { name: "Banana & Oats Smoothie", price: "85 LE" },
+              { name: "Green Smoothie", price: "80 LE" },
+            ],
+          },
+          {
+            title: "Milkshakes",
+            icon: "",
+            items: [
+              { name: "Chocolate Milkshake", price: "90 LE" },
+              { name: "Vanilla Milkshake", price: "90 LE" },
+            ],
+          },
+          {
+            title: "Other Drinks",
+            icon: "",
+            items: [
+              { name: "Pepsi", price: "20 LE" },
+              { name: "Water (600ml)", price: "15 LE" },
+            ],
+          },
+        ];
+
+        // Get the main container for the menu
+        document.addEventListener("DOMContentLoaded", () => {
+          const menuContainer = document.getElementById(
+            "menu-sections-container"
+          );
+          let htmlContent = "";
+
+          // Helper to split array into two halves for a two-column menu style
+          const splitArray = (arr) => {
+            const midpoint = Math.ceil(arr.length / 2);
+            return [arr.slice(0, midpoint), arr.slice(midpoint)];
+          };
+
+          menuData.forEach((section) => {
+            const [col1, col2] = splitArray(section.items);
+
+            // Start of Section
+            htmlContent += `
+                        <div class="mb-10 p-4 pt-0">
+                            <!-- Section Title mimicking the image style (Underlined) -->
+                            <h2 class="text-3xl classic-title-font font-bold text-primary-brown inline-flex items-center pb-1">
+                                <span class="mr-3 text-2xl">${
+                                  section.icon
+                                }</span> ${section.title}
+                            </h2>
+                            <!-- Custom long divider line -->
+                            <div class="section-title-rule"></div>
+                            
+                            <!-- Two columns layout for items (side-by-side on desktop) -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 mt-4">
+                                <div class="md:border-r md:border-accent-gold md:pr-6">
+                                    <!-- Column 1 Items -->
+                                    ${col1
+                                      .map((item) =>
+                                        generateMenuItem(item.name, item.price)
+                                      )
+                                      .join("")}
+                                </div>
+                                <div>
+                                    <!-- Column 2 Items -->
+                                    ${col2
+                                      .map((item) =>
+                                        generateMenuItem(item.name, item.price)
+                                      )
+                                      .join("")}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+          });
+
+          menuContainer.innerHTML = htmlContent;
+        });
+      </script>
+
+      <!-- Container for the sections to be filled by JavaScript -->
+      <div id="menu-sections-container">
+        <!-- Sections will be added here by JS -->
+        <div class="text-center text-lg text-primary-brown">
+          ... Loading Menu ...
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer
+        class="text-center mt-10 text-sm text-dark-text opacity-75 pt-4 border-t border-accent-gold"
+      >
+        All prices are in LE (Egyptian Pounds) and include VAT.
+      </footer>
+    </div>
+  </body>
+</html>
